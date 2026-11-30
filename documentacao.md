@@ -1,12 +1,12 @@
 # Capa
 
-**Centro Universitario SENAC** -- Analise e Desenvolvimento de Sistemas
+**Centro Universitário SENAC** — Análise e Desenvolvimento de Sistemas
 
 **Trabalho Final: Site com Bento Grid Design (tema: Jogos)**
 
 Integrantes:
 - Andrey Trudes
-- Breno
+- Breno Escobar
 - Eduardo Bispo
 - Leticia Gabriellen
 - Matheus Pompei
@@ -15,79 +15,83 @@ Integrantes:
 
 ---
 
-# 1. O que e o Bento Grid Design
+# 1. O que é o Bento Grid Design
 
-Bento Grid e uma tecnica de layout inspirada nas marmitas japonesas (bento), onde cada compartimento tem um tamanho diferente. Na web, a ideia e a mesma: a pagina e dividida em cards de tamanhos variados dentro de uma grade. Cada card mostra uma informacao diferente.
+Bento Grid é uma técnica de layout inspirada nas marmitas japonesas (*bento*), onde cada compartimento tem um tamanho diferente. Na web, a ideia é a mesma: a página é dividida em cards de tamanhos variados dentro de uma grade, e cada card mostra uma informação diferente.
 
-Essa tecnica ficou popular em sites de tecnologia, como nas paginas de produto da Apple, e e bastante usada hoje em dia em portfolios e landing pages.
+Essa técnica ficou popular em sites de tecnologia, como nas páginas de produto da Apple, e é bastante usada hoje em dia em portfólios e landing pages.
 
-## Por que e importante no desenvolvimento web
+## Por que é importante no desenvolvimento web
 
-- **Organizacao visual:** cada assunto fica em seu proprio bloco, facilitando a leitura.
-- **Hierarquia:** cards maiores chamam mais atencao, entao da pra destacar o que e mais importante.
+- **Organização visual:** cada assunto fica em seu próprio bloco, facilitando a leitura.
+- **Hierarquia:** cards maiores chamam mais atenção, então dá para destacar o que é mais importante.
 - **Responsividade:** como usa CSS Grid, a grade se adapta a telas de celular, tablet e computador.
-- **Facil de manter:** adicionar ou tirar um card nao quebra o resto da pagina.
-- **Visual moderno:** deixa a pagina bonita sem precisar de muitas imagens.
+- **Fácil de manter:** adicionar ou tirar um card não quebra o resto da página.
+- **Visual moderno:** deixa a página bonita e limpa sem precisar de frameworks complexos.
 
 ---
 
-# 2. Trecho do codigo
+# 2. Trecho do código
 
-## 2.1 A grade Bento (CSS)
+## 2.1 A grade Bento (`css/styleindex.css`)
 
-Esse e o trecho principal que cria o layout bento grid:
+Esse é o trecho principal que cria o layout Bento Grid na página inicial, definindo 4 colunas e o mapa de áreas dos cards:
 
 ```css
-.bento-grid {
+.bento {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
+  /* "." = célula livre: os 4 cards de jogos entram nelas em ordem */
+  grid-template-areas:
+    "principal .        .        num1"
+    "principal ranking  ranking  num2"
+    ".         ranking  ranking  ."
+    "generos   generos  chamada  chamada";
 }
 
-.card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 22px;
-}
-
-.largo  { grid-column: span 2; }
-.alto   { grid-row: span 2; }
-.grande { grid-column: span 2; grid-row: span 2; }
+.principal { grid-area: principal; }
+.avaliacao { grid-area: num1; }
+.jogadores { grid-area: num2; }
+.top3      { grid-area: ranking; }
+.generos   { grid-area: generos; }
+.avalie    { grid-area: chamada; }
 ```
 
-## 2.2 Cards coloridos (CSS)
+## 2.2 Responsividade (`css/styleindex.css`)
 
-Para destacar alguns cards, usamos classes com cores diferentes:
-
-```css
-.azul {
-  background: #2563eb;
-  color: #fff;
-}
-
-.azul-claro {
-  background: #dbeafe;
-}
-```
-
-## 2.3 Responsividade (CSS)
-
-No celular, a grade muda para uma coluna so:
+Em telas menores (celular), a grade muda para uma coluna só e libera as áreas fixas para os cards ficarem empilhados:
 
 ```css
 @media (max-width: 700px) {
-  .bento-grid {
+  .bento {
     grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+  .bento > * {
+    grid-area: auto;
   }
 }
 ```
 
-## 2.4 Botao de curtir (JavaScript)
+## 2.3 Exemplo de card no HTML (`index.html`)
 
-Na pagina de jogos, cada genero tem um botao de curtir:
+```html
+<main class="bento">
+  <section class="card principal azul">
+    <img src="img/zelda.jpg" alt="Zelda: Tears of the Kingdom" />
+    <span class="selo">Game do mês</span>
+    <div class="nota-grande">9.8</div>
+    <h2>Zelda: Tears of the Kingdom</h2>
+    <p>Exploração, criatividade e um mundo que parece infinito.</p>
+    <button id="btn-analise">Leia a análise</button>
+  </section>
+</main>
+```
+
+## 2.4 Botão de curtir e pop-up de análise (`script.js`)
+
+Nas páginas de notícias e rankings, cada card tem um botão de curtir; na página inicial, o card principal abre uma janela (`<dialog>`) com a análise do jogo:
 
 ```js
 var botoes = document.querySelectorAll(".btn-curtir");
@@ -98,45 +102,41 @@ for (var i = 0; i < botoes.length; i++) {
     span.textContent = Number(span.textContent) + 1;
   };
 }
-```
 
-## 2.5 Exemplo de um card no HTML
+const botao = document.getElementById("btn-analise");
+const popup = document.getElementById("popup-analise");
+const fechar = document.getElementById("fechar-analise");
 
-```html
-<section class="card largo azul-claro">
-  <i class="bx bx-mobile-alt"></i>
-  <h2>Mobile</h2>
-  <p>Jogos rapidos para qualquer hora e lugar.</p>
-</section>
+botao.addEventListener("click", () => popup.showModal());
+fechar.addEventListener("click", () => popup.close());
 ```
 
 ---
 
-# 3. Explicacao do funcionamento
+# 3. Explicação do funcionamento
 
-## CSS
+## CSS (Bento Grid)
 
-- `display: grid` transforma o elemento `.bento-grid` em uma grade.
-- `grid-template-columns: 1fr 1fr 1fr 1fr` cria 4 colunas de tamanho igual. O `1fr` significa que cada coluna ocupa uma fracao igual do espaco disponivel.
-- `gap: 14px` e o espaco entre os cards.
-- `.largo` usa `grid-column: span 2` para o card ocupar 2 colunas. `.alto` usa `grid-row: span 2` para ocupar 2 linhas. `.grande` combina os dois. E isso que cria o efeito bento, com cards de tamanhos diferentes na mesma grade.
-- O `@media (max-width: 700px)` detecta quando a tela e pequena (celular) e muda a grade para 1 coluna so, fazendo todos os cards ficarem empilhados.
+- `display: grid` transforma o `<main class="bento">` em uma grade.
+- `grid-template-columns: repeat(4, 1fr)` cria 4 colunas de tamanho igual (`1fr` significa uma fração igual do espaço disponível).
+- `gap: 14px` define o espaçamento entre os cards.
+- `grid-template-areas` desenha o mapa do layout por nomes: por exemplo, `principal` ocupa 2 linhas na primeira coluna, `ranking` ocupa um bloco 2x2 no centro, e `generos` e `chamada` ocupam 2 colunas cada um na base. Os pontos (`.`) representam espaços livres preenchidos automaticamente pelos 4 cards de jogos (`.cartao-jogos`).
+- Cada seção recebe sua posição com `grid-area` (ex.: `.principal { grid-area: principal; }`).
+- O `@media (max-width: 700px)` detecta telas pequenas, muda a grade para 1 coluna (`1fr`) e desativa as áreas (`grid-template-areas: none`), empilhando os cards na vertical.
 
 ## JavaScript
 
-- `document.querySelectorAll(".btn-curtir")` pega todos os botoes de curtir da pagina.
-- O `for` percorre cada botao.
-- `botoes[i].onclick` define o que acontece quando o botao e clicado.
-- Dentro do clique, `this.querySelector(".curtidas")` pega o span com o numero de curtidas daquele botao especifico.
-- `Number(span.textContent) + 1` converte o texto para numero, soma 1, e coloca o resultado de volta no span.
+- `document.querySelectorAll(".btn-curtir")` seleciona todos os botões de curtir da página.
+- O laço `for` percorre cada botão e configura o evento `onclick`.
+- Ao clicar, `this.querySelector(".curtidas")` pega o contador daquele botão específico, `Number(span.textContent) + 1` converte o texto em número e soma 1.
+- Na página inicial, `getElementById` pega o botão de análise (`btn-analise`), a tag `<dialog>` (`popup-analise`) e o botão de fechar (`fechar-analise`). Os métodos nativos `showModal()` e `close()` abrem e fecham o pop-up ao clicar.
 
-## HTML e navegacao
+## HTML e navegação
 
-O site tem 4 paginas:
+O site tem 4 páginas:
+- **index.html** — página inicial em Bento Grid com destaque do mês (com pop-up de análise), estatísticas, Top 3 da semana e cards de jogos.
+- **noticias.html** — notícias de PC e consoles com avaliações e botão de curtir.
+- **jogos.html** — rankings de jogos por gênero com botão de curtir em cada jogo.
+- **equipe.html** — integrantes do grupo e tecnologias usadas.
 
-- index.html -- pagina inicial em bento grid com destaque do mes, top 3 e cards de jogos.
-- noticias.html -- noticias de PC e consoles com avaliacoes e botao de curtir.
-- jogos.html -- rankings de jogos por genero com botao de curtir em cada um.
-- equipe.html -- integrantes do grupo e tecnologias usadas.
-
-Todas as paginas tem o mesmo cabecalho com links de navegacao, o mesmo arquivo CSS e o mesmo JavaScript. Os icones vem da biblioteca Boxicons, carregada via CDN.
+Todas as páginas compartilham o mesmo cabeçalho de navegação (destacando a página ativa com a classe `.ativo`), o mesmo rodapé, o CSS base (`css/style.css`) e o arquivo `script.js`. Os ícones vêm da biblioteca Boxicons, carregada via CDN.
