@@ -132,9 +132,11 @@ for (var i = 0; i < botoes.length; i++) {
 
 ## HTML e navegacao
 
-O site tem 3 paginas:
-- **index.html** -- pagina inicial com informacoes gerais sobre o mundo dos jogos.
-- **jogos.html** -- lista de generos de jogos com botao de curtir em cada um.
-- **equipe.html** -- integrantes do grupo e tecnologias usadas.
+O site tem 4 paginas:
+
+- index.html -- pagina inicial em bento grid com destaque do mes, top 3 e cards de jogos.
+- noticias.html -- noticias de PC e consoles com avaliacoes e botao de curtir.
+- jogos.html -- rankings de jogos por genero com botao de curtir em cada um.
+- equipe.html -- integrantes do grupo e tecnologias usadas.
 
 Todas as paginas tem o mesmo cabecalho com links de navegacao, o mesmo arquivo CSS e o mesmo JavaScript. Os icones vem da biblioteca Boxicons, carregada via CDN.
