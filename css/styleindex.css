@@ -1,5 +1,4 @@
-/* HOME - BENTO GRID
-   Base dos cards (.card, .azul) vem do style.css. */
+/* HOME - BENTO GRID*/
 
 :root {
   --azul: #1b2b5b;
@@ -13,14 +12,14 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  /* "." = célula livre: os 4 cards de jogos entram nelas em ordem */
+  /* "." = quando esta livre: os 4 cards de jogos entram nelas em ordem */
   grid-template-areas:
     "principal .        .        num1"
     "principal ranking  ranking  num2"
     ".         ranking  ranking  ."
     "generos   generos  chamada  chamada";
 }
-
+/* isso serve apra dar o mesmo visual, ">" mostra relaçao pai e filho */
 .bento > section {
   background: #ffffff;
   border-radius: 14px;
@@ -182,6 +181,8 @@
   padding: 24px;
   max-width: 480px;
 }
+
+/* o backdrop é para escurecer o fundo  */
 #popup-analise::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
