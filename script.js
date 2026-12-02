@@ -13,5 +13,7 @@ const botao = document.getElementById("btn-analise"); // denomina o que vai faze
 const popup = document.getElementById("popup-analise");
 const fechar = document.getElementById("fechar-analise");
 
-botao.addEventListener("click", () => popup.showModal()); // com base nos clicks ele dispara uma ação.
-fechar.addEventListener("click", () => popup.close());
+if(botao && popup && fechar) { // verifica se os elementos existem antes 
+  botao.addEventListener("click", () => popup.showModal());
+  fechar.addEventListener("click", () => popup.close());
+}

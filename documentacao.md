@@ -25,7 +25,7 @@ Essa técnica ficou popular em sites de tecnologia, como nas páginas de produto
 
 - **Organização visual:** cada assunto fica em seu próprio bloco, facilitando a leitura.
 - **Hierarquia:** cards maiores chamam mais atenção, então dá para destacar o que é mais importante.
-- **Responsividade:** como usa CSS Grid, a grade se adapta a telas de celular, tablet e computador.
+- **Responsividade:** como usa CSS Grid, a grade se adapta ao tamanho da tela: no computador a página inicial usa 4 colunas e, em telas de até 700px (celular), os cards ficam empilhados em uma coluna.
 - **Fácil de manter:** adicionar ou tirar um card não quebra o resto da página.
 - **Visual moderno:** deixa a página bonita e limpa sem precisar de frameworks complexos.
 
@@ -92,6 +92,7 @@ Em telas menores (celular), a grade muda para uma coluna só e libera as áreas 
 ## 2.4 Botão de curtir e pop-up de análise (`script.js`)
 
 Nas páginas de notícias e rankings, cada card tem um botão de curtir; na página inicial, o card principal abre uma janela (`<dialog>`) com a análise do jogo:
+Usamos o `<dialog>` porque ele já permanece oculto até que o `showModal()` seja chamado. Esse método adiciona o atributo `open` ao `<dialog>`, tornando-o visível.
 
 ```js
 var botoes = document.querySelectorAll(".btn-curtir");
@@ -107,8 +108,10 @@ const botao = document.getElementById("btn-analise");
 const popup = document.getElementById("popup-analise");
 const fechar = document.getElementById("fechar-analise");
 
+if (botao && popup && fechar) {
 botao.addEventListener("click", () => popup.showModal());
 fechar.addEventListener("click", () => popup.close());
+}
 ```
 
 ---
@@ -130,13 +133,16 @@ fechar.addEventListener("click", () => popup.close());
 - O laço `for` percorre cada botão e configura o evento `onclick`.
 - Ao clicar, `this.querySelector(".curtidas")` pega o contador daquele botão específico, `Number(span.textContent) + 1` converte o texto em número e soma 1.
 - Na página inicial, `getElementById` pega o botão de análise (`btn-analise`), a tag `<dialog>` (`popup-analise`) e o botão de fechar (`fechar-analise`). Os métodos nativos `showModal()` e `close()` abrem e fecham o pop-up ao clicar.
+- O if (`botao && popup && fechar`) garante que o pop-up só seja configurado quando esses elementos existem. Como o script.js é carregado em todas as páginas, sem essa verificação as outras páginas dariam erro no console.
 
 ## HTML e navegação
 
 O site tem 4 páginas:
-- **index.html** — página inicial em Bento Grid com destaque do mês (com pop-up de análise), estatísticas, Top 3 da semana e cards de jogos.
+- **index.html** — página inicial em Bento Grid com destaque do mês (com pop-up de análise), estatísticas, Top 3 da semana, cards de jogos, lista de gêneros e um card de chamada para avaliar jogos.
 - **noticias.html** — notícias de PC e consoles com avaliações e botão de curtir.
 - **jogos.html** — rankings de jogos por gênero com botão de curtir em cada jogo.
 - **equipe.html** — integrantes do grupo e tecnologias usadas.
 
 Todas as páginas compartilham o mesmo cabeçalho de navegação (destacando a página ativa com a classe `.ativo`), o mesmo rodapé, o CSS base (`css/style.css`) e o arquivo `script.js`. Os ícones vêm da biblioteca Boxicons, carregada via CDN.
+
+O layout Bento Grid é aplicado na página inicial. As demais páginas usam listas de cards, grade de 3 colunas (rankings) e flexbox (equipe).
