@@ -95,11 +95,11 @@ Nas páginas de notícias e rankings, cada card tem um botão de curtir; na pág
 Usamos o `<dialog>` porque ele já permanece oculto até que o `showModal()` seja chamado. Esse método adiciona o atributo `open` ao `<dialog>`, tornando-o visível.
 
 ```js
-var botoes = document.querySelectorAll(".btn-curtir");
+let botoes = document.querySelectorAll(".btn-curtir");
 
-for (var i = 0; i < botoes.length; i++) {
+for (let i = 0; i < botoes.length; i++) {
   botoes[i].onclick = function () {
-    var span = this.querySelector(".curtidas");
+    let span = this.querySelector(".curtidas");
     span.textContent = Number(span.textContent) + 1;
   };
 }
