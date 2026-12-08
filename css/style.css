@@ -340,15 +340,6 @@ footer {
    EQUIPE — equipe.html
    ========================================================================== */
 
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
 .lista-cards {
   display: flex;
   flex-wrap: wrap;
@@ -415,17 +406,6 @@ footer {
     font-size: 15px;
   }
 
-  .bento-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .largo,
-  .grande,
-  .alto {
-    grid-column: span 1;
-    grid-row: span 1;
-  }
-}
 
 @media (max-width: 800px) {
   .generos {
