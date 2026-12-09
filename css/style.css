@@ -55,9 +55,6 @@ body {
   font-size: 14px;
   padding: 8px 16px;
   border-radius: 8px;
-  transition:
-    background 0.3s,
-    color 0.3s;
 }
 
 .menu a:hover,
@@ -90,7 +87,6 @@ main {
   color: #2563eb;
   cursor: pointer;
   font-size: 14px;
-  transition: 0.3s;
 }
 
 .btn-curtir:hover {
@@ -405,7 +401,6 @@ footer {
   .informacoes h3 {
     font-size: 15px;
   }
-  
 }
 
 @media (max-width: 800px) {
