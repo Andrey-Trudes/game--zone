@@ -52,7 +52,7 @@
 }
 .avalie {
   grid-area: chamada;
-  align-items: flex-start;
+  align-items: flex-start; /* vai ficar alinhado a esquerda e mantem o tamnho do apenas do conteudo */
 }
 
 /* IMAGENS (destaque e jogos) */
